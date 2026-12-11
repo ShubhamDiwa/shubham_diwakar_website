@@ -2,6 +2,7 @@
   "name": "corporate-mazdoor",
   "private": true,
   "dependencies": {
-    "@netlify/blobs": "11.1.9"
+    "@netlify/blobs": "11.1.9",
+    "three": "^0.187.0"
   }
 }

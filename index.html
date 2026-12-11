@@ -341,7 +341,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
   </div>
   <form id="introForm">
   <label class="intro-role">Display name
-   <input id="introName" autocomplete="nickname" required pattern=".*\S.*" maxlength="24" aria-describedby="introNameHint" placeholder="Your office nickname">
+   <input id="introName" autocomplete="nickname" value="Corporate Mazdoor" maxlength="24" aria-describedby="introNameHint" placeholder="Corporate Mazdoor">
    <span id="introNameHint">Your display name and role appear on public game leaderboards.</span>
   </label>
   <label class="intro-role">What is your role?
@@ -1262,14 +1262,14 @@ function punchIn(){
     setTimeout(() => {
       progress.value = 100;
       label.textContent = status.textContent = 'Access granted';
-      if (window.dispatchEvent(new Event('office-role-opening', { cancelable: true }))) enterSite();
+      enterSite();
     }, 500);
   }, 800);
 }
 
 function enterSite(){
   document.querySelectorAll('body > [inert]').forEach(element => element.inert = false);
-  if (!document.getElementById('introName').value.trim()) document.getElementById('introName').value = 'Guest';
+  if (!document.getElementById('introName').value.trim()) document.getElementById('introName').value = 'Corporate Mazdoor';
   window.dispatchEvent(new Event('office-punch-in'));
   stopIntroDiagnostics();
   document.getElementById('intro').classList.add('hide');
@@ -1739,7 +1739,7 @@ loadPlaylist(goLivePlaylist, 'Go Live', false);
 <script type="module" src="/assets/workday-simulator.js"></script>
 <script type="module" src="/assets/role-simulation.js"></script>
 <script type="module" src="/assets/study-mode.js"></script>
-<script type="module" src="/assets/interactive-desk.js"></script>
+<script type="module" src="/assets/office-3d.js"></script>
 <script type="module" src="/assets/shift-report.js"></script>
 <script type="module" src="/assets/office-extras.js"></script>
 <script type="module" src="/assets/shift-challenges.js"></script>

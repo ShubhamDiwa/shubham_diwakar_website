@@ -433,22 +433,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
  </div>
 </section>
 
-<section id="life">
- <div class="sectionhead"><div><div class="eyebrow">01 / Corporate Life</div><h2>THE DAILY<br>MAZDOORI.</h2></div></div>
- <div class="gallery">
-  <div class="photo"><video autoplay muted loop playsinline preload="auto"><source src="assets/corporate-life-01.mp4" type="video/mp4"></video></div>
-  <div class="photo"><img src="assets/corporate-collage.webp" alt="Corporate Mazdoor visual archive" loading="lazy" decoding="async"><div class="caption"><b>Corporate Lore</b><small>Metro delays. Inbox overload. Friday releases.</small></div></div>
- </div>
-</section>
-
-<div class="scrolly" id="story">
- <div class="sticky">
-  <div class="scene active"><img src="assets/corporate-collage.webp" loading="lazy" decoding="async" alt=""><div class="scenecopy"><div class="scene-num">SCENE 01 / COMMUTE</div><h3>WAKE UP.<br>REGRET IT.</h3><p>The day begins with a commute, one earbud and the comforting thought that maybe today will be different.</p></div></div>
-  <div class="scene"><img src="assets/corporate-collage.webp" loading="lazy" decoding="async" alt=""><div class="scenecopy"><div class="scene-num">SCENE 02 / OFFICE</div><h3>LOGIN.<br>LOOK BUSY.</h3><p>Open the IDE. Open Slack. Open email. Open a tab to search “how to survive Monday”.</p></div></div>
-  <div class="scene"><img src="assets/corporate-collage.webp" loading="lazy" decoding="async" alt=""><div class="scenecopy"><div class="scene-num">SCENE 03 / BUG</div><h3>ONE SMALL<br>CHANGE.</h3><p>It was supposed to take five minutes. Production has other plans.</p></div></div>
-  <div class="scene"><img src="assets/corporate-collage.webp" loading="lazy" decoding="async" alt=""><div class="scenecopy"><div class="scene-num">SCENE 04 / NIGHT SHIFT</div><h3>DEPLOY.<br>PRAY.</h3><p>Rain outside. RGB keyboard inside. One final build. Then sleep. Probably.</p></div></div>
- </div>
-</div>
+<section id="life" aria-labelledby="dailyStoryTitle"><div class="sectionhead"><div><div class="eyebrow">01 / YOUR WORKDAY, ANIMATED</div><h2 id="dailyStoryTitle">THE DAILY<br>MAZDOORI.</h2></div><p class="desc">Five scenes. One very familiar shift. Scroll through your story.</p></div><div id="dailyStory"></div></section>
 
 <section id="timeline">
  <div class="sectionhead"><h2>FROM LOGIN<br>TO LOGOUT.</h2><p class="desc">Your typical workday. Times are in IST.</p></div>
@@ -1338,16 +1323,6 @@ function revealGameFromHash(){
 window.addEventListener('hashchange', revealGameFromHash);
 document.addEventListener('DOMContentLoaded', revealGameFromHash);
 
-const scenes=[...document.querySelectorAll('.scene')];
-const scrolly=document.querySelector('.scrolly');
-function updateScenes(){
- const rect=scrolly.getBoundingClientRect();
- const progress=Math.min(0.999,Math.max(0,(window.innerHeight-rect.top)/(rect.height+window.innerHeight)));
- const index=Math.min(scenes.length-1,Math.floor(progress*scenes.length));
- scenes.forEach((s,i)=>s.classList.toggle('active',i===index));
-}
-window.addEventListener('scroll',updateScenes,{passive:true}); updateScenes();
-
 const goLivePlaylist = [
   { title: 'Baby Baby', author: 'Go Live', source: 'assets/music/go-live/baby_baby.mp3', thumb: 'assets/corporate-collage.webp' },
   { title: 'Danza Kuduro', author: 'Go Live', source: 'assets/music/go-live/danzakudoro.mp3', thumb: 'assets/corporate-collage.webp' },
@@ -1742,6 +1717,7 @@ loadPlaylist(goLivePlaylist, 'Go Live', false);
 <script type="module" src="/assets/study-mode.js"></script>
 <script type="module" src="/assets/office-3d.js"></script>
 <script type="module" src="/assets/office-signoff.js"></script>
+<script type="module" src="/assets/daily-story.js"></script>
 <script type="module" src="/assets/shift-report.js"></script>
 <script type="module" src="/assets/office-extras.js"></script>
 <script type="module" src="/assets/shift-challenges.js"></script>

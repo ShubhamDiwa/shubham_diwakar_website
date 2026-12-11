@@ -329,7 +329,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
 </head>
 <body>
 
-<div id="intro" class="hide" hidden>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Punch in to your office">
  <div class="introbox">
   <div class="introbrand">CORPORATE<br><span>MAZDOOR™</span></div>
   <div class="terminal">
@@ -340,8 +340,8 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    <div>&gt; system status... <span class="green">READY TO GRIND</span><span class="cursor">_</span></div>
   </div>
   <form id="introForm">
-  <label class="intro-role">Display name (optional)
-   <input id="introName" autocomplete="nickname" maxlength="24" aria-describedby="introNameHint" placeholder="Leave blank to play as a guest">
+  <label class="intro-role">Display name
+   <input id="introName" autocomplete="nickname" required pattern=".*\S.*" maxlength="24" aria-describedby="introNameHint" placeholder="Your office nickname">
    <span id="introNameHint">Your display name and role appear on public game leaderboards.</span>
   </label>
   <label class="intro-role">What is your role?
@@ -352,7 +352,6 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    <span id="introPunchLabel">PUNCH IN →</span>
   </button>
   </form>
-  <button class="btn" id="skipPunchIn" type="button">Keep browsing</button>
   <progress id="introProgress" max="100" value="0" aria-label="Office check-in" hidden></progress>
   <span class="intro-scan-announcement" id="introScanStatus" role="status"></span>
  </div>
@@ -387,6 +386,18 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
   <div class="actions">
    <a class="btn primary" href="#games">Play a quick game ↓</a>
    <a class="btn" href="portfolio/index.html">Explore my work ↗</a>
+  </div>
+  <div class="office-desk" id="interactiveDesk" aria-label="Interactive office desk">
+   <div class="desk-topline"><span>YOUR WORKSPACE / ONLINE</span><span id="deskLiveClock"></span></div>
+   <div class="desk-scene">
+    <div class="desk-window" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="desk-surface" aria-hidden="true"></div>
+    <a class="desk-object desk-laptop" href="#study-mode"><span class="laptop-screen"><span class="desk-screen-label">FOCUS TERMINAL</span><strong id="deskRole">YOUR NEXT CHAPTER</strong><span id="deskTask">One task. A little progress.</span><span class="desk-terminal">&gt; ready to grow_</span></span><span class="laptop-base"></span><span class="desk-object-label">Laptop <b>Study Mode ↗</b></span></a>
+    <a class="desk-object desk-headphones" href="#radio"><span class="headphone-shape" aria-hidden="true"></span><span class="desk-object-label">Headphones <b>Corporate Radio ↗</b></span></a>
+    <a class="desk-object desk-phone" href="#break-room"><span class="phone-shape" aria-hidden="true"><span>•••</span><span>TEAM<br>ONLINE</span></span><span class="desk-object-label">Phone <b>Chat Room ↗</b></span></a>
+    <a class="desk-object desk-controller" href="#games"><span class="controller-shape" aria-hidden="true"><span>✚</span><span>● ●</span></span><span class="desk-object-label">Controller <b>Office Games ↗</b></span></a>
+   </div>
+   <div class="desk-caption"><span>Pick something on your desk to begin.</span><span>CLICK / TAP TO EXPLORE</span></div>
   </div>
   <div class="shift-board">
    <div class="shift-clock">
@@ -1257,6 +1268,7 @@ function punchIn(){
 }
 
 function enterSite(){
+  document.querySelectorAll('body > [inert]').forEach(element => element.inert = false);
   if (!document.getElementById('introName').value.trim()) document.getElementById('introName').value = 'Guest';
   window.dispatchEvent(new Event('office-punch-in'));
   stopIntroDiagnostics();
@@ -1299,8 +1311,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     }
   }, 350);
 }
-document.body.style.overflow='auto';
-document.addEventListener('DOMContentLoaded', () => enterSite());
+document.body.style.overflow='hidden';
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('body > :not(#intro):not(dialog):not(script)').forEach(element => element.inert = true);
+  document.getElementById('introName').focus();
+});
 document.getElementById('optionalPunchIn').onclick = () => {
   const intro = document.getElementById('intro');
   intro.hidden = false;
@@ -1310,11 +1325,6 @@ document.getElementById('optionalPunchIn').onclick = () => {
   document.getElementById('introPunch').disabled = false;
   document.getElementById('introPunchLabel').textContent = 'PUNCH IN →';
   document.getElementById('introName').focus();
-};
-document.getElementById('skipPunchIn').onclick = () => {
-  document.getElementById('intro').classList.add('hide');
-  document.getElementById('intro').hidden = true;
-  document.getElementById('optionalPunchIn').focus();
 };
 function revealGameFromHash(){
   const target = document.getElementById(location.hash.slice(1));
@@ -1729,6 +1739,7 @@ loadPlaylist(goLivePlaylist, 'Go Live', false);
 <script type="module" src="/assets/workday-simulator.js"></script>
 <script type="module" src="/assets/role-simulation.js"></script>
 <script type="module" src="/assets/study-mode.js"></script>
+<script type="module" src="/assets/interactive-desk.js"></script>
 <script type="module" src="/assets/shift-report.js"></script>
 <script type="module" src="/assets/office-extras.js"></script>
 <script type="module" src="/assets/shift-challenges.js"></script>

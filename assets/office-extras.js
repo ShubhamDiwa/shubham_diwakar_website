@@ -3,7 +3,6 @@ const byId = id => document.getElementById(id);
 const root = byId('office-tools');
 const card = (title, content) => `<article class="dash"><h3>${title}</h3>${content}</article>`;
 root.innerHTML = `<div class="sectionhead"><h2>OFFICE TOOLS</h2></div><div class="office-grid office-primary">
-${card('My Desk', '<p>Add tasks below, tick them off as you go, and jot down shift notes.</p><p id="deskIdentity"></p><p id="deskStatus"></p><p id="deskVisits"></p><form id="deskTasks"><input name="task" maxlength="160" required aria-label="New task" placeholder="What needs doing today?"><button class="btn">Add task</button></form><ul id="deskList"></ul><label>Shift notes<textarea id="deskNotes" maxlength="4000"></textarea></label><p>Tasks and notes stay in this browser.</p>')}
 ${card('Corporate Confessions', '<p>Post without your name, or react to a confession below.</p><form id="confessionForm"><label>Anonymous confession<textarea name="text" required maxlength="280" placeholder="Leave out names and private details"></textarea></label><button class="btn primary" type="submit">Post anonymously</button></form><div class="confession-controls"><button class="btn confession-utility" id="confessionRefresh">Refresh</button><button class="btn confession-utility" id="confessionModerate">Moderator</button></div><p id="confessionStatus" role="status"></p><ul id="confessionList"></ul>')}
 </div>
 <details class="office-group"><summary>Fun tools</summary><div class="office-grid">
@@ -18,6 +17,10 @@ ${card('Mazdoor of the Day', '<p id="officeMeme"></p><p id="officeBadges"></p>')
 ${card('Preferences', '<label><input type="checkbox" id="officeSound"> Sound effects</label><br><label><input type="checkbox" id="officeMute"> Mute radio and effects</label><br><label><input type="checkbox" id="officeMotion"> Reduce motion</label><br><button class="btn" id="bossButton">Boss key · Esc</button><button class="btn" id="fridayButton" hidden>Half-day?</button><p id="officeShareStatus" role="status"></p>')}
 </div></details><dialog id="bossSheet" class="office-dialog"><h2>Quarterly Operations Report.xlsx</h2><table><thead><tr><th>Workstream</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr><td>Reconciliation</td><td>Finance</td><td>In progress</td></tr><tr><td>Forecast review</td><td>Operations</td><td>Pending</td></tr><tr><td>Weekly reporting</td><td>Analytics</td><td>Complete</td></tr></tbody></table><form method="dialog"><button>Return to office</button></form></dialog>
 <dialog id="fridayPopup" class="office-dialog"><h2>Half-day?</h2><p>Manager approval pending. The Friday playlist is ready.</p><form method="dialog"><button value="radio">Play Friday radio</button> <button>Back to work</button></form></dialog>`;
+
+byId('my-desk').innerHTML = `<div class="sectionhead"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h2 id="myDeskTitle">MY DESK</h2></div></div><div class="office-grid personal-desk">
+${card('Today’s plan', '<p>Add tasks below, tick them off as you go, and jot down shift notes.</p><p id="deskIdentity"></p><p id="deskStatus"></p><p id="deskVisits"></p><form id="deskTasks"><input name="task" maxlength="160" required aria-label="New task" placeholder="What needs doing today?"><button class="btn">Add task</button></form><ul id="deskList"></ul><label>Shift notes<textarea id="deskNotes" maxlength="4000"></textarea></label><p>Tasks and notes stay in this browser.</p>')}
+</div>`;
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem('office-extra-' + key)) ?? fallback; } catch { return fallback; }

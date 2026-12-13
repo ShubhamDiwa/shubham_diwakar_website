@@ -499,10 +499,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    </div>
 
    <div class="radio-stations" id="localRadioStations" role="group" aria-label="Radio stations">
-     <button class="btn" id="loadChillMode" type="button">GO LIVE</button>
-     <button class="btn" id="loadSmoothProduction" type="button">SMOOTH PRODUCTION</button>
-     <button class="btn" id="loadCodePhatGaya" type="button">CODE PHAT GAYA</button>
-     <button class="btn" id="loadQaPassed" type="button">QA PASSED</button>
+     <button class="btn" id="loadChillMode" type="button">CORPORATE MIX</button>
    </div>
    <div id="radioLiveStations"></div>
    <div class="radio-console">
@@ -1346,7 +1343,15 @@ const qaPassedPlaylist = [
   { title: 'Salaam Aaya', author: 'QA Passed', source: 'assets/music/qa_passed/salaam_aaya.mp3', thumb: 'assets/corporate-collage.webp' }
 ];
 
-let radioTracks = goLivePlaylist.map(track => ({ ...track }));
+const corporateMixPlaylist = [];
+const mixSources = new Set(), mixTitles = new Set();
+for (const track of [...goLivePlaylist, ...smoothProductionPlaylist, ...codePhatGayaPlaylist, ...qaPassedPlaylist]) {
+  const title = track.title.trim().toLowerCase();
+  if (mixSources.has(track.source) || mixTitles.has(title)) continue;
+  mixSources.add(track.source); mixTitles.add(title);
+  corporateMixPlaylist.push({...track, author: 'Corporate Mix'});
+}
+let radioTracks = corporateMixPlaylist.map(track => ({ ...track }));
 let radioIndex = 0;
 let radioTimer = null;
 
@@ -1585,7 +1590,7 @@ function loadPlaylist(playlist, label, autoplay = true){
 }
 
 function loadGoLivePlaylist(){
-  loadPlaylist(goLivePlaylist, 'Go Live');
+  loadPlaylist(corporateMixPlaylist, 'Corporate Mix');
 }
 
 function loadSmoothProductionPlaylist(){
@@ -1675,23 +1680,8 @@ document.getElementById('loadChillMode').addEventListener('click', ()=>{
   loadGoLivePlaylist();
 });
 
-document.getElementById('loadSmoothProduction').addEventListener('click', ()=>{
-  radio.classList.add('expanded');
-  document.getElementById('expandRadio').textContent = 'CLOSE PLAYLIST ↙';
-  loadSmoothProductionPlaylist();
-});
 
-document.getElementById('loadCodePhatGaya').addEventListener('click', ()=>{
-  radio.classList.add('expanded');
-  document.getElementById('expandRadio').textContent = 'CLOSE PLAYLIST ↙';
-  loadCodePhatGayaPlaylist();
-});
 
-document.getElementById('loadQaPassed').addEventListener('click', ()=>{
-  radio.classList.add('expanded');
-  document.getElementById('expandRadio').textContent = 'CLOSE PLAYLIST ↙';
-  loadQaPassedPlaylist();
-});
 
 document.getElementById('expandRadio').addEventListener('click', ()=>{
   radio.classList.toggle('expanded');
@@ -1701,7 +1691,7 @@ document.getElementById('expandRadio').addEventListener('click', ()=>{
 
 radio.classList.add('expanded');
 document.getElementById('expandRadio').textContent = 'CLOSE PLAYLIST ↙';
-loadPlaylist(goLivePlaylist, 'Go Live', false);
+loadPlaylist(corporateMixPlaylist, 'Corporate Mix', false);
 
 </script>
 <script type="module" src="/assets/break-room.js"></script>

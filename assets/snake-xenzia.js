@@ -60,11 +60,11 @@ function finish(message) {
 function tick() {
   direction = nextDirection ?? direction;
   nextDirection = null;
-  const x = snake[0][0] + direction[0];
-  const y = snake[0][1] + direction[1];
+  const x = (snake[0][0] + direction[0] + size) % size;
+  const y = (snake[0][1] + direction[1] + size) % size;
   const eating = x === food[0] && y === food[1];
   const body = eating ? snake : snake.slice(0, -1);
-  if (x < 0 || y < 0 || x >= size || y >= size || body.some(([sx, sy]) => sx === x && sy === y)) {
+  if (body.some(([sx, sy]) => sx === x && sy === y)) {
     finish('Game over.');
     return;
   }

@@ -616,7 +616,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
 <section class="games-zone" id="games" aria-labelledby="gamesTitle">
  <div class="sectionhead"><div><div class="eyebrow">A quick break</div><h2 id="gamesTitle">FEATURED GAMES</h2></div></div>
  <div class="featured-games">
-  <a class="featured-game" href="#meeting-game"><span>01 / Quick reflexes</span><h3>Meeting Dodge</h3><p>Dodge the invites. Survive the shift.</p><b>Play Meeting Dodge →</b></a>
+  <a class="featured-game" href="#traffic-racer"><span>01 / Arcade racing</span><h3>Traffic Racer</h3><p>Three lanes. Dodge traffic. Beat your best.</p><b>Start racing &#8594;</b></a>
   <a class="featured-game" href="#snake-xenzia"><span>02 / Retro favourite</span><h3>Snake Xenzia</h3><p>A familiar classic for your next break.</p><b>Play Snake →</b></a>
   <a class="featured-game" href="#tic-tac-toe"><span>03 / Bring a friend</span><h3>Tic-Tac-Toe</h3><p>Play locally or share an online room.</p><b>Play Tic-Tac-Toe →</b></a>
  </div>
@@ -668,6 +668,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
 </section>
 
 <section class="office-games" aria-label="Office games">
+ <article class="dash" id="traffic-racer" aria-labelledby="racerTitle"><div class="racer-layout"><div><div class="eyebrow">THREE LANES. ONE MORE RUN.</div><h3 id="racerTitle">Traffic Racer</h3><p>Dodge the cars as traffic gets faster. Stay on the road to score, with bonus points for each car you pass. One collision ends your race.</p><p>Swipe left/right on the road, use keyboard arrows or A/D, or tap the move buttons. Switching tabs pauses the race.</p><p id="racerScore">Score 0</p><p id="racerStatus" role="status">Ready for the road?</p><div class="actions"><button class="btn primary" id="racerStart" type="button">Start race</button><button class="btn" id="racerPause" type="button" disabled>Pause</button></div><div class="actions" role="group" aria-label="Steering controls"><button class="btn" data-racer="-1" type="button" aria-label="Steer left">&#8592; Left</button><button class="btn" data-racer="1" type="button" aria-label="Steer right">Right &#8594;</button></div><button class="btn racer-scores" id="racerLeaderboard" type="button">Traffic Racer leaderboard</button><p class="racer-note">Uses your punch-in name and role. Best scores appear on the shared leaderboard.</p></div><canvas id="racerBoard" width="360" height="540" tabindex="0" aria-label="Traffic Racer road. Swipe left or right, or use arrow keys to steer."></canvas></div></article>
  <article class="dash" id="snake-xenzia">
   <div class="snake-layout">
   <div>
@@ -802,7 +803,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    <option>Local Tic-Tac-Toe</option><option>Online Tic-Tac-Toe</option><option>Corporate Bingo</option>
    <option>Corporate Wordle</option><option>Office Detective</option>
    <option>Corporate Plot Twist</option><option>Friday Half-Day Heist</option><option>Office Bluff</option>
-   <option>Snake Xenzia</option>
+   <option>Snake Xenzia</option><option>Traffic Racer</option>
   </select></label>
   <ol id="leaderboardEntries" style="padding-left:24px;margin:12px 0"></ol>
   <p id="leaderboardStatus" role="status"></p>
@@ -1700,6 +1701,7 @@ loadPlaylist(goLivePlaylist, 'Go Live', false);
 <script type="module" src="/assets/tic-online.js"></script>
 <script type="module" src="/assets/office-games.js"></script>
 <script type="module" src="/assets/snake-xenzia.js"></script>
+<script type="module" src="/assets/traffic-racer.js"></script>
 <script type="module" src="/assets/workday-simulator.js"></script>
 <script type="module" src="/assets/role-simulation.js"></script>
 <script type="module" src="/assets/study-mode.js"></script>

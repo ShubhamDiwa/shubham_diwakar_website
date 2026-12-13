@@ -5,3 +5,15 @@ function syncSectionOffset() {
 }
 new ResizeObserver(syncSectionOffset).observe(nav);
 syncSectionOffset();
+const badge = document.querySelector('.employee-profile');
+const badgeReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+badge.addEventListener('pointermove', event => {
+ if (event.pointerType !== 'mouse' || badgeReducedMotion.matches || document.documentElement.classList.contains('office-reduced')) return;
+ const rect = badge.getBoundingClientRect();
+ badge.style.setProperty('--badge-x', (event.clientX - rect.left) + 'px');
+ badge.style.setProperty('--badge-y', (event.clientY - rect.top) + 'px');
+});
+badge.addEventListener('pointerleave', () => {
+ badge.style.removeProperty('--badge-x');
+ badge.style.removeProperty('--badge-y');
+});

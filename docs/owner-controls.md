@@ -11,7 +11,7 @@ A leaderboard shows each player's personal best and ranks the top 10; it is not 
 
 # Radio club
 
-The playlist deck contains a CSS 2D animated crowd. Local audio and YouTube playback state control the dancers; there is no separate animation button or 3D download. Reduced-motion preferences remain supported. Live station links open official players in a new tab.
+The playlist deck contains a CSS radio receiver with decorative playback meters and an ON AIR indicator. Local audio and YouTube playback state control the animation; reduced-motion preferences remain supported. Radio Paradise Main, Mellow and Rock HTTPS streams play directly through the existing audio player. Previous/Next switches stations in live mode. Station names are shown, not song metadata. Streams can be unavailable or region/network restricted; errors allow retry or station selection. Official stream information: https://radioparadise.com/listen/stream-links
 
 # Checks
 

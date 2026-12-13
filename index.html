@@ -504,6 +504,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
      <button class="btn" id="loadCodePhatGaya" type="button">CODE PHAT GAYA</button>
      <button class="btn" id="loadQaPassed" type="button">QA PASSED</button>
    </div>
+   <div id="radioLiveStations"></div>
    <div class="radio-console">
    <div class="radio-deck">
    <div id="radioDance" class="radio-dance" aria-label="Animated office dancefloor"><div class="dance-caption"><span>THE 9–5 CLUB</span><span id="danceStatus">Waiting for the music</span></div><div class="dance-crowd" aria-hidden="true"></div></div>
@@ -533,7 +534,6 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    </div>
    </div>
 
-   <div id="radioLiveStations"></div>
    <div class="radio-import">
      <h3>YouTube playlists</h3>
      <p class="radio-sub" id="onlineRadioStatus" role="status"></p>
@@ -1491,7 +1491,7 @@ function escapeHtml(value){
 
 function renderRadioTracks(){
   const current = radioTracks[radioIndex] || radioTracks[0];
-  document.getElementById('radioQueueTitle').textContent = `${current.author} · ${radioTracks.length} tracks`;
+  document.getElementById('radioQueueTitle').textContent = current.live ? `${current.author} · Live stations` : `${current.author} · ${radioTracks.length} tracks`;
   trackList.innerHTML = radioTracks.map((v,i)=>`
     <button type="button" class="track ${i===radioIndex?'active':''}" aria-current="${i===radioIndex}" onclick="selectRadio(${i}); trackList.children[${i}].focus()">
       <span class="trackno">${String(i+1).padStart(2,'0')}</span>
@@ -1505,7 +1505,7 @@ function renderRadioTracks(){
 function updateMiniTrack(){
   const current = radioTracks[radioIndex] || radioTracks[0];
   document.getElementById('nowTitle').textContent = current.title || 'Corporate Radio';
-  document.getElementById('nowSub').textContent = `${current.author || 'Go Live'} · local`;
+  document.getElementById('nowSub').textContent = `${current.author || 'Go Live'} · ${current.live ? 'live radio' : 'playlist'}`;
   document.getElementById('compactCover').src = current.thumb || 'assets/corporate-collage.webp';
 }
 
@@ -1631,7 +1631,7 @@ radioAudio.addEventListener('play', ()=>{
   radioPlay.textContent = 'Ⅱ';
   miniPlayButton.textContent = 'Ⅱ';
   miniPlayButton.setAttribute('aria-label', 'Pause');
-  radioLive.textContent = 'PLAYING';
+  radioLive.textContent = radioTracks[radioIndex]?.live ? 'LIVE' : 'PLAYING';
   radioLive.classList.add('playing');
   const current = radioTracks[radioIndex] || radioTracks[0];
   radioStatus.textContent = `● Playing · ${current?.author || 'Local playlist'}`;
@@ -1657,7 +1657,7 @@ radioAudio.addEventListener('ended', ()=>{
 
 radioAudio.addEventListener('canplay', onAudioLoaded);
 radioAudio.addEventListener('error', ()=>{
-  radioStatus.textContent = 'This audio URL could not be loaded';
+  radioStatus.textContent = radioTracks[radioIndex]?.live ? 'Station unavailable. Choose another live mix or retry Play.' : 'This audio URL could not be loaded';
   radioLive.textContent = 'ERROR';
   radioLive.classList.remove('playing');
   stopRadioProgress();

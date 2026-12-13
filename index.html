@@ -1515,6 +1515,7 @@ function updateRadioMeta(){
   radioArtist.textContent = v.author || 'Go Live';
   radioArt.innerHTML = `<img src="${v.thumb || 'assets/corporate-collage.webp'}" alt="${escapeHtml(v.title || 'Corporate Radio')}">`;
   renderRadioTracks();
+  document.dispatchEvent(new CustomEvent('radio:track-change',{detail:{live:Boolean(v.live),title:v.title}}));
 }
 
 function selectRadio(index){
@@ -1652,6 +1653,7 @@ radioAudio.addEventListener('pause', ()=>{
 radioAudio.addEventListener('ended', ()=>{
   stopRadioProgress();
   radioProgress.style.width = '0%';
+  if (radioTracks[radioIndex]?.live) {radioStatus.textContent='Live connection ended. Press Play to reconnect.';return;}
   nextRadio();
 });
 

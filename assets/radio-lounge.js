@@ -22,3 +22,10 @@ document.addEventListener('radio:online-play',()=>{source.textContent='YOUTUBE /
 document.addEventListener('radio:online-stop',()=>{onlinePlaying=false;update();});
 window.addEventListener('message',event=>{const iframe=document.querySelector('#radioEmbedPlayer iframe');if(!iframe||event.source!==iframe.contentWindow||!['https://www.youtube.com','https://www.youtube-nocookie.com'].includes(event.origin))return;let data=event.data;try{if(typeof data==='string')data=JSON.parse(data);}catch{return;}const state=data?.event==='onStateChange'?data.info:data?.info?.playerState;if(typeof state==='number'){onlinePlaying=state===1;update();}});
 const playerHost=document.getElementById('radioEmbedPlayer');new MutationObserver(()=>{const iframe=playerHost.querySelector('iframe');onlinePlaying=false;update();if(iframe)iframe.onload=()=>{iframe.contentWindow.postMessage(JSON.stringify({event:'listening',id:'office-studio'}),'https://www.youtube.com');iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'https://www.youtube.com');};}).observe(playerHost,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});update();
+
+// Avoid a second player covering the main radio controls while they are visible.
+const mini=document.querySelector('.player');
+const mainTargets=[document.querySelector('.radio-controls'),document.getElementById('radioEmbedPlayer')];
+const visibleTargets=new Set();
+const miniObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)visibleTargets.add(entry.target);else visibleTargets.delete(entry.target);}mini.classList.toggle('main-player-visible',visibleTargets.size>0);},{rootMargin:'-120px 0px 0px 0px',threshold:0});
+mainTargets.filter(Boolean).forEach(target=>miniObserver.observe(target));

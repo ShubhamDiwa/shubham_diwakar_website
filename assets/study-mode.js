@@ -10,7 +10,7 @@ root.innerHTML = `
    <div class="actions"><button class="btn primary" id="studyStart">Start focus</button><button class="btn" id="studyStop" disabled>End session</button></div>
    <p class="study-help">Focus for 30 minutes to grow a tree. Switch tabs or apps freely—the timer keeps counting. Keep this page open. Ending early or leaving this page resets the session. Your tasks stay saved.</p>
    <div class="study-music">
-   <label class="study-music-toggle"><input type="checkbox" id="studyMusicEnabled" checked> <span>Play study & calm music with focus</span></label>
+   <fieldset class="study-sound-choice"><legend>Your focus soundtrack</legend><label><input type="radio" name="studySound" id="studyMusicEnabled" checked> <span>With calm music<small>Your Study & Calm playlist</small></span></label><label><input type="radio" name="studySound" id="studySilent"> <span>Without music<small>A quiet focus session</small></span></label></fieldset>
    <p id="studyMusicStatus" role="status">Finding your study playlist…</p>
    <div id="studyMusicPlayer"></div>
    <a class="btn study-browse" href="#radio">Browse music in Radio ↗</a>
@@ -26,16 +26,22 @@ root.innerHTML = `
  </div>`;
 const get = id => document.getElementById(id);
 let studyPlaylist;
+try {if(localStorage.getItem('cm-study-sound')==='silent'){get('studySilent').checked=true;}}catch{}
+function musicStatus(){get('studyMusicStatus').textContent=!get('studyMusicEnabled').checked?'Without music · your focus timer works as usual.':studyPlaylist?'With music · '+studyPlaylist.title:'Finding your calm playlist…';}
+musicStatus();
 fetch('/.netlify/functions/radio-playlists').then(response=>{
  if(!response.ok)throw new Error('Playlist unavailable');
  return response.json();
 }).then(({playlists})=>{
  studyPlaylist=playlists.find(p=>p.title.toLowerCase().replace(/[^a-z0-9]/g,'')==='studycalm');
- get('studyMusicStatus').textContent=studyPlaylist ? `Default music · ${studyPlaylist.title}` : 'Study playlist unavailable. You can still focus without music.';
+ musicStatus();
+ if(!studyPlaylist&&get('studyMusicEnabled').checked)get('studyMusicStatus').textContent='Calm playlist unavailable. You can still focus without music.';
+ if(timer&&studyPlaylist)playStudyMusic();
 }).catch(()=>{get('studyMusicStatus').textContent='Music could not load. Refresh to try again, or focus without music.';});
 function stopStudyMusic(){get('studyMusicPlayer').replaceChildren();}
 function playStudyMusic(){
- if(!get('studyMusicEnabled').checked || !studyPlaylist)return;
+ if(!get('studyMusicEnabled').checked){stopStudyMusic();document.getElementById('radioAudio')?.pause();window.closeOnlinePlaylist?.();musicStatus();return;}
+ if(!studyPlaylist)return;
  window.closeOnlinePlaylist?.();
  document.getElementById('radioAudio')?.pause();
  const player=document.createElement('iframe');
@@ -47,7 +53,13 @@ function playStudyMusic(){
  get('studyMusicPlayer').replaceChildren(player);
  get('studyMusicStatus').textContent='Study & calm · If playback is paused, press play in the player.';
 }
-get('studyMusicEnabled').onchange=()=>{if(get('studyMusicEnabled').checked && timer)playStudyMusic();else stopStudyMusic();};
+function changeStudySound(){
+ try{localStorage.setItem('cm-study-sound',get('studyMusicEnabled').checked?'music':'silent');}catch{}
+ stopStudyMusic();musicStatus();
+ if(!get('studyMusicEnabled').checked){document.getElementById('radioAudio')?.pause();window.closeOnlinePlaylist?.();}
+ else if(timer)playStudyMusic();
+}
+get('studyMusicEnabled').onchange=get('studySilent').onchange=changeStudySound;
 document.addEventListener('radio:online-play',stopStudyMusic);
 document.getElementById('radioAudio')?.addEventListener('play',stopStudyMusic);
 const storageKey = 'corporate-study-mode';

@@ -12,10 +12,11 @@ function draw(){
  if(!running||paused){ctx.fillStyle='#05100bbd';ctx.fillRect(30,190,300,122);ctx.textAlign='center';ctx.fillStyle='#eaf2df';ctx.font='bold 24px system-ui';ctx.fillText(paused?'PAUSED':race.over?'RACE OVER':'TRAFFIC RACER',180,235);ctx.font='13px system-ui';ctx.fillText(race.over?'Score '+race.score:'Swipe or use arrow keys',180,270);}
  score.textContent='Score '+race.score+' · '+Math.round(Math.min(390,170+race.elapsed*3)/2)+' km/h';
 }
+function showMobileRoad(){if(matchMedia('(max-width:760px)').matches)canvas.scrollIntoView({block:'center',behavior:'auto'});}
 function finish(){running=false;pause.disabled=true;start.disabled=false;start.textContent='Race again';status.textContent='Race finished. Score '+race.score+' · Check the leaderboard for your personal best.';if(!submitted){submitted=true;window.dispatchEvent(new CustomEvent('office-result',{detail:{game:'Traffic Racer',score:race.score}}));}draw();}
 function loop(time){if(!running||paused)return;const elapsed=last?Math.min((time-last)/1000,.1):0;last=time;let remaining=elapsed;while(remaining>0&&!race.over){const dt=Math.min(remaining,1/120);stepRace(race,dt);remaining-=dt;}if(race.over){finish();return;}draw();frame=requestAnimationFrame(loop);}
-start.onclick=()=>{cancelAnimationFrame(frame);race=createRace();running=true;paused=false;submitted=false;last=0;start.disabled=true;pause.disabled=false;pause.textContent='Pause';status.textContent='Race on! Dodge traffic. Every passed car earns bonus points.';canvas.focus({preventScroll:true});draw();frame=requestAnimationFrame(loop);};
-function setPaused(value){if(!running)return;paused=value;pause.textContent=paused?'Resume':'Pause';cancelAnimationFrame(frame);if(paused){status.textContent='Paused. Resume when you’re ready.';draw();}else{last=0;status.textContent='Race on! Dodge traffic.';frame=requestAnimationFrame(loop);}}
+start.onclick=()=>{cancelAnimationFrame(frame);race=createRace();running=true;paused=false;submitted=false;last=0;start.disabled=true;pause.disabled=false;pause.textContent='Pause';status.textContent='Race on! Dodge traffic. Every passed car earns bonus points.';canvas.focus({preventScroll:true});showMobileRoad();draw();frame=requestAnimationFrame(loop);};
+function setPaused(value){if(!running)return;paused=value;pause.textContent=paused?'Resume':'Pause';cancelAnimationFrame(frame);if(paused){status.textContent='Paused. Resume when you’re ready.';draw();}else{last=0;showMobileRoad();status.textContent='Race on! Dodge traffic.';frame=requestAnimationFrame(loop);}}
 pause.onclick=()=>setPaused(!paused);
 root.addEventListener('keydown',event=>{if(event.target.matches('input,textarea,select')||event.ctrlKey||event.metaKey||event.altKey)return;if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(event.key)&&running&&!paused){event.preventDefault();steer(race,['ArrowLeft','a','A'].includes(event.key)?-1:1);draw();}});
 root.querySelectorAll('[data-racer]').forEach(button=>button.onclick=()=>{if(running&&!paused){steer(race,Number(button.dataset.racer));draw();}});
@@ -24,6 +25,6 @@ canvas.addEventListener('pointerdown',event=>{if(event.isPrimary)swipe={x:event.
 canvas.addEventListener('pointerup',event=>{if(!swipe)return;const dx=event.clientX-swipe.x,dy=event.clientY-swipe.y;swipe=null;if(running&&!paused&&Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)){steer(race,dx>0?1:-1);draw();}});
 canvas.addEventListener('pointercancel',()=>swipe=null);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPaused(true);});
-new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)setPaused(true);},{threshold:.1}).observe(canvas);
+new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)setPaused(true);},{threshold:0}).observe(root);
 document.getElementById('racerLeaderboard').onclick=()=>{const select=document.getElementById('leaderboardGame');select.value='Traffic Racer';select.dispatchEvent(new Event('change'));location.hash='game-leaderboard';};
 draw();

@@ -372,7 +372,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
  <div class="navlinks"><a href="#life">Life</a><a href="#timeline">Day</a><a href="#radio">Radio</a><a href="#break-room">Chat Room</a><a href="#study-mode">Study Mode</a><a href="#my-desk">My Desk</a><a href="#office-tools">Office Tools</a><a href="#games">Games</a><a href="#portfolio">Portfolio</a></div>
  <a class="btn" id="mobileStudyLink" href="#study-mode">Study Mode</a>
  <a class="btn" id="officeToolsLink" href="#my-desk">My Desk</a>
- <button class="btn" id="optionalPunchIn" type="button">Punch in</button>
+ <a class="btn" href="/owner.html">Secret</a>
  <a class="btn hire-link" href="portfolio/index.html#contact">Hire me</a>
 </nav>
 
@@ -825,7 +825,6 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
  <div class="eyebrow">07 / Logout</div>
 <h2>SEE YOU<br><span id="nextOfficeDay">TOMORROW</span>.</h2><p>Corporate life ends here. The developer portfolio doesn't.</p><a class="btn primary" href="#home">BACK TO MY OFFICE ↑</a>
  <div class="actions" style="justify-content:center"><button class="btn primary" id="punchOut" type="button">Punch Out</button></div>
- <details id="owner-panel" class="owner-panel"><summary>Developer controls</summary><div id="ownerTools"></div></details>
  <div class="dash" id="shiftReport" hidden>
   <h3>Shift Report</h3>
   <p id="shiftSummary"></p>
@@ -1293,16 +1292,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('body > :not(#intro):not(dialog):not(script)').forEach(element => element.inert = true);
   document.getElementById('introName').focus();
 });
-document.getElementById('optionalPunchIn').onclick = () => {
-  const intro = document.getElementById('intro');
-  intro.hidden = false;
-  intro.classList.remove('hide');
-  document.getElementById('introName').disabled = false;
-  introTeam.disabled = false;
-  document.getElementById('introPunch').disabled = false;
-  document.getElementById('introPunchLabel').textContent = 'PUNCH IN →';
-  document.getElementById('introName').focus();
-};
 function revealGameFromHash(){
   const target = document.getElementById(location.hash.slice(1));
   const library = document.getElementById('gameLibrary');
@@ -1738,7 +1727,6 @@ loadPlaylist(corporateMixPlaylist, 'Corporate Mix', false);
 <script type="module" src="/assets/traffic-racer.js"></script>
 <script type="module" src="/assets/brick-breaker.js"></script>
 <script type="module" src="/assets/sudoku.js"></script>
-<script type="module" src="/assets/owner-tools.js"></script>
 <script type="module" src="/assets/radio-lounge.js"></script>
 <script type="module" src="/assets/workday-simulator.js"></script>
 <script type="module" src="/assets/role-simulation.js"></script>

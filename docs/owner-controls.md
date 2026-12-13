@@ -3,7 +3,7 @@
 Cloudflare > Workers & Pages > shubham-diwakar-website > Settings > Variables and Secrets.
 Add an encrypted runtime Secret named BREAK_ROOM_MOD_KEY with a long, unique value, then Save and Deploy. Do not put it in GitHub, front-end code, chat messages or build variables.
 
-On the website, open Developer controls in the footer, enter that key and unlock. Choose Chat messages, Confessions or a game's Leaderboard. Refresh before removing a row or clearing the selected data. Every action asks for confirmation. New messages arriving during review cause a conflict; refresh to review them before trying again. Lock controls when finished. The key is held only for this page session.
+On the website, use Secret in the navbar or visit /owner.html, enter that key and unlock. The homepage has no footer moderation panel. Choose Chat messages, Confessions or a game's Leaderboard. Refresh before removing a row or clearing the selected data. Every action asks for confirmation. New messages arriving during review cause a conflict; refresh to review them before trying again. Lock controls when finished. The key is held only for this page session.
 
 Before each removal, a recovery snapshot is saved in D1 app_store in the same namespace, under admin-backup-<UUID>. Its JSON contains at, key and the complete previous data. An owner can recover a snapshot using the Cloudflare D1 console; review current data before restoring so newer messages/scores are not overwritten. These are private database backups, not publicly readable API endpoints. Backups persist until the owner removes them separately.
 

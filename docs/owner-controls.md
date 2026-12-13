@@ -11,10 +11,7 @@ A leaderboard shows each player's personal best and ranks the top 10; it is not 
 
 # Radio club
 
-The dancefloor is an animated local scene, not multiplayer presence. It loads on demand and supports pause and reduced motion. Existing YouTube/local playback stays in the radio player. Live station cards open official external players and pause on-site audio. They do not rebroadcast a station into a shared room.
-
-Rebuild the committed club bundle after edits:
-`npx --offline -y esbuild assets/radio-club-source.js --bundle --format=esm --minify --outfile=assets/radio-club.js`
+The playlist deck contains a CSS 2D animated crowd. Local audio and YouTube playback state control the dancers; there is no separate animation button or 3D download. Reduced-motion preferences remain supported. Live station links open official players in a new tab.
 
 # Checks
 

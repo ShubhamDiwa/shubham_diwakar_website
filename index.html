@@ -489,7 +489,6 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    <div><div class="eyebrow">03 / Corporate Radio</div><h2>9–5<br>RADIO.</h2></div>
  </div>
 
- <div id="radioLounge" class="dash"></div>
  <div class="radio">
    <div class="radio-top">
      <div>
@@ -507,7 +506,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    </div>
    <div class="radio-console">
    <div class="radio-deck">
-   <img class="radio-banner" src="assets/corporate-collage.webp" alt="" loading="lazy">
+   <div id="radioDance" class="radio-dance" aria-label="Animated office dancefloor"><div class="dance-caption"><span>THE 9–5 CLUB</span><span id="danceStatus">Waiting for the music</span></div><div class="dance-crowd" aria-hidden="true"></div></div>
    <div class="radio-current">
      <div class="radio-current-art" id="radioArt">🎧</div>
      <div class="radio-current-copy">
@@ -534,6 +533,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    </div>
    </div>
 
+   <div id="radioLiveStations"></div>
    <div class="radio-import">
      <h3>YouTube playlists</h3>
      <p class="radio-sub" id="onlineRadioStatus" role="status"></p>
@@ -1400,7 +1400,7 @@ async function loadRadioQueue(playlist) {
       button.onclick = () => {
         const player = radioEmbedPlayer.querySelector('iframe');
         if (!player) return;
-        player.src = `https://www.youtube.com/embed/${encodeURIComponent(track.videoId)}?`+new URLSearchParams({list:playlist.id,index:String(track.position),autoplay:'1'});
+        player.src = `https://www.youtube.com/embed/${encodeURIComponent(track.videoId)}?`+new URLSearchParams({list:playlist.id,index:String(track.position),autoplay:'1',enablejsapi:'1',origin:location.origin});
         player.title = track.title+' on YouTube';
         list.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
         document.getElementById('nowTitle').textContent = track.title;
@@ -1413,6 +1413,7 @@ async function loadRadioQueue(playlist) {
 }
 
 function closeOnlinePlaylist(){
+  document.dispatchEvent(new Event('radio:online-stop'));
   radioQueueRequest++;
   radioEmbedPlayer.replaceChildren();
   radioEmbed.hidden = true;
@@ -1429,7 +1430,7 @@ function openOnlineTrack(playlist){
   radioAudio.pause();
   const player = document.createElement('iframe');
   player.title = `${playlist.title} on YouTube`;
-  const query = new URLSearchParams({ listType: 'playlist', list: playlist.id, autoplay: '1' });
+  const query = new URLSearchParams({ listType: 'playlist', list: playlist.id, autoplay: '1', enablejsapi: '1', origin: location.origin });
   player.src = `https://www.youtube.com/embed?${query}`;
   player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   player.allowFullscreen = true;

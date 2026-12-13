@@ -17,3 +17,6 @@ The playlist deck contains a CSS radio receiver with decorative playback meters 
 
 `node tests/arcade-owner.mjs`
 `node scripts/build-cloudflare.mjs`
+
+## Hindi radio sources
+Mirchi Hindi: Radio Browser directory listing https://72fm.com/station/cdd3b5a0-47f6-46d5-8209-b78e8b10ff6e . BIG FM: https://tingfm.com/radio/25886 . These are directory-listed feeds, not authenticated city FM feeds from the broadcaster; UI discloses this. Bollywood Classics uses Radio Retro Bollywood, listed at https://www.liveradio.ie/stations/radio-retro-bollywood . Verified HTTPS responses, audio Content-Type and non-empty audio chunks on 13 December 2026. Availability/content can change; no proxy or rebroadcast server is used.

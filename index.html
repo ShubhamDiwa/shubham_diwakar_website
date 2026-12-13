@@ -520,6 +520,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
      <button type="button" class="radio-control" id="nextRadio" aria-label="Next">⏭</button>
    </div>
 
+   <div class="radio-options" role="group" aria-label="Corporate Mix playback options"><button class="btn" id="radioShuffle" type="button" aria-pressed="true">Shuffle: On</button><button class="btn" id="radioRepeat" type="button">Repeat: Off</button><span id="radioOptionsNote">Corporate Mix controls</span></div>
    <div class="radio-progress"><i id="radioProgress"></i></div>
    <div class="audio-stage" id="audioStage">
      <audio id="radioAudio" controls preload="metadata"></audio>
@@ -1352,6 +1353,32 @@ for (const track of [...goLivePlaylist, ...smoothProductionPlaylist, ...codePhat
   corporateMixPlaylist.push({...track, author: 'Corporate Mix'});
 }
 let radioTracks = corporateMixPlaylist.map(track => ({ ...track }));
+let radioShuffle = true, radioRepeat = 'off';
+try {radioShuffle = localStorage.getItem('cm-radio-shuffle') !== 'off'; const saved = localStorage.getItem('cm-radio-repeat'); if (['off','all','one'].includes(saved)) radioRepeat = saved;} catch {}
+const shuffleButton = document.getElementById('radioShuffle'), repeatButton = document.getElementById('radioRepeat');
+function shuffledRadio(tracks, avoidSource) {
+  const result = tracks.map(track=>({...track}));
+  for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+  if(result.length>1&&result[0].source===avoidSource){const j=1+Math.floor(Math.random()*(result.length-1));[result[0],result[j]]=[result[j],result[0]];}
+  return result;
+}
+function updateRadioOptions(online=false){
+  const available=!online&&radioTracks.length>0&&radioTracks.every(track=>track.author==='Corporate Mix'&&!track.live);
+  shuffleButton.disabled=repeatButton.disabled=!available;
+  shuffleButton.textContent='Shuffle: '+(radioShuffle?'On':'Off');shuffleButton.setAttribute('aria-pressed',String(radioShuffle));
+  repeatButton.textContent='Repeat: '+({off:'Off',all:'All',one:'One'}[radioRepeat]);
+  document.getElementById('radioOptionsNote').textContent=available?'Corporate Mix · repeat '+radioRepeat:'Shuffle & repeat apply to Corporate Mix';
+}
+shuffleButton.onclick=()=>{
+  const current=radioTracks[radioIndex];radioShuffle=!radioShuffle;
+  radioTracks=radioShuffle?[current,...shuffledRadio(radioTracks.filter(track=>track.source!==current.source))]:corporateMixPlaylist.map(track=>({...track}));
+  radioIndex=radioTracks.findIndex(track=>track.source===current.source);
+  try{localStorage.setItem('cm-radio-shuffle',radioShuffle?'on':'off');}catch{}
+  renderRadioTracks();updateRadioOptions();
+};
+repeatButton.onclick=()=>{radioRepeat={off:'all',all:'one',one:'off'}[radioRepeat];try{localStorage.setItem('cm-radio-repeat',radioRepeat);}catch{}updateRadioOptions();};
+document.addEventListener('radio:online-play',()=>updateRadioOptions(true));
+document.addEventListener('radio:online-stop',()=>updateRadioOptions());
 let radioIndex = 0;
 let radioTimer = null;
 
@@ -1570,7 +1597,10 @@ function loadPlaylist(playlist, label, autoplay = true){
   for (const station of stations) {
     station.setAttribute('aria-pressed', String(station.textContent.trim() === label.toUpperCase()));
   }
-  radioTracks = playlist.map(track => ({ ...track }));
+  const isMix=playlist.length>0&&playlist.every(track=>track.author==='Corporate Mix'&&!track.live);
+  const previousSource=radioTracks[radioIndex]?.source;
+  radioTracks = isMix&&radioShuffle ? shuffledRadio(playlist,previousSource) : playlist.map(track => ({ ...track }));
+  updateRadioOptions();
   radioIndex = 0;
   const firstTrack = radioTracks[0];
   if (!firstTrack) return;
@@ -1659,6 +1689,13 @@ radioAudio.addEventListener('ended', ()=>{
   stopRadioProgress();
   radioProgress.style.width = '0%';
   if (radioTracks[radioIndex]?.live) {radioStatus.textContent='Live connection ended. Press Play to reconnect.';return;}
+  if (radioTracks[radioIndex]?.author==='Corporate Mix') {
+    if(radioRepeat==='one'){selectRadio(radioIndex);return;}
+    if(radioIndex===radioTracks.length-1){
+      if(radioRepeat==='off'){radioStatus.textContent='Corporate Mix finished. Press Play to replay, or turn Repeat All on.';return;}
+      if(radioShuffle){radioTracks=shuffledRadio(radioTracks,radioTracks[radioIndex].source);selectRadio(0);return;}
+    }
+  }
   nextRadio();
 });
 

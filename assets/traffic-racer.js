@@ -1,4 +1,4 @@
-import {ROAD,createRace,steer,stepRace} from './traffic-racer-engine.mjs';
+import {ROAD,createRace,steer,stepRace,raceDifficulty} from './traffic-racer-engine.mjs';
 const root=document.getElementById('traffic-racer'), canvas=document.getElementById('racerBoard'), ctx=canvas.getContext('2d');
 const start=document.getElementById('racerStart'),pause=document.getElementById('racerPause'),status=document.getElementById('racerStatus'),score=document.getElementById('racerScore');
 let race=createRace(),running=false,paused=false,last=0,frame,submitted=false;
@@ -10,7 +10,7 @@ function draw(){
  for(const car of race.cars)drawCar(car.lane,car.y,['#ef7b5b','#86a3ed','#e8bd65'][car.color]);
  drawCar(race.lane,ROAD.playerY,'#caff39');
  if(!running||paused){ctx.fillStyle='#05100bbd';ctx.fillRect(30,190,300,122);ctx.textAlign='center';ctx.fillStyle='#eaf2df';ctx.font='bold 24px system-ui';ctx.fillText(paused?'PAUSED':race.over?'RACE OVER':'TRAFFIC RACER',180,235);ctx.font='13px system-ui';ctx.fillText(race.over?'Score '+race.score:'Swipe or use arrow keys',180,270);}
- score.textContent='Score '+race.score+' · '+Math.round(Math.min(390,170+race.elapsed*3)/2)+' km/h';
+ score.textContent='Score '+race.score+' · '+Math.round(raceDifficulty(race.elapsed).speed/2)+' km/h · Level '+raceDifficulty(race.elapsed).level;
 }
 function showMobileRoad(){if(matchMedia('(max-width:760px)').matches)canvas.scrollIntoView({block:'center',behavior:'auto'});}
 function finish(){running=false;pause.disabled=true;start.disabled=false;start.textContent='Race again';status.textContent='Race finished. Score '+race.score+' · Check the leaderboard for your personal best.';if(!submitted){submitted=true;window.dispatchEvent(new CustomEvent('office-result',{detail:{game:'Traffic Racer',score:race.score}}));}draw();}

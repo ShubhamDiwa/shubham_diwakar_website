@@ -486,9 +486,10 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
 
 <section id="radio">
  <div class="sectionhead">
-   <div><div class="eyebrow">03 / Corporate Radio</div><h2>9–9<br>RADIO.</h2></div>
+   <div><div class="eyebrow">03 / Corporate Radio</div><h2>9–5<br>RADIO.</h2></div>
  </div>
 
+ <div id="radioLounge" class="dash"></div>
  <div class="radio">
    <div class="radio-top">
      <div>
@@ -542,7 +543,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
        <div id="radioEmbedPlayer"></div>
        <a class="btn" id="openRadioProvider" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL</a>
        <button class="btn" id="closeRadioEmbed" type="button">CLOSE PLAYER</button>
-      </div><div class="radio-queue" aria-label="Playlist tracks"><h4 id="radioQueueTitle">Playlist tracks</h4><p id="radioQueueStatus" role="status"></p><ol id="radioQueueList"></ol></div></div>
+      </div><div class="radio-queue" aria-label="Playlist tracks"><h4 id="onlineQueueTitle">Playlist tracks</h4><p id="radioQueueStatus" role="status"></p><ol id="radioQueueList"></ol></div></div>
      </div>
    </div>
  </div>
@@ -620,7 +621,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
   <a class="featured-game" href="#snake-xenzia"><span>02 / Retro favourite</span><h3>Snake Xenzia</h3><p>A familiar classic for your next break.</p><b>Play Snake →</b></a>
   <a class="featured-game" href="#tic-tac-toe"><span>03 / Bring a friend</span><h3>Tic-Tac-Toe</h3><p>Play locally or share an online room.</p><b>Play Tic-Tac-Toe →</b></a>
  </div>
- <details id="gameLibrary"><summary>Browse all games & leaderboards</summary>
+ <details id="gameLibrary"><summary>Browse all games & leaderboards</summary><div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin:24px 0"><a class="btn" href="#brick-breaker">Brick Breaker</a><a class="btn" href="#sudoku">Sudoku</a><a class="btn" href="#snake-xenzia">Snake Xenzia</a></div>
  <a id="plotInvite" href="#corporate-plot-twist" hidden>Take your shift challenge →</a>
  <div class="games-layout">
 <section id="meeting-game" aria-labelledby="meetingGameTitle">
@@ -668,6 +669,8 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
 </section>
 
 <section class="office-games" aria-label="Office games">
+<div id="brick-breaker" class="dash" aria-label="Brick Breaker"></div>
+<div id="sudoku" class="dash" aria-label="Sudoku"></div>
  <article class="dash" id="traffic-racer" aria-labelledby="racerTitle"><div class="racer-layout"><div><div class="eyebrow">THREE LANES. ONE MORE RUN.</div><h3 id="racerTitle">Traffic Racer</h3><p>Dodge the cars as traffic gets faster. Stay on the road to score, with bonus points for each car you pass. One collision ends your race.</p><p>Swipe left/right on the road, use keyboard arrows or A/D, or tap the move buttons. Switching tabs pauses the race.</p><p id="racerScore">Score 0</p><p id="racerStatus" role="status">Ready for the road?</p><div class="actions"><button class="btn primary" id="racerStart" type="button">Start race</button><button class="btn" id="racerPause" type="button" disabled>Pause</button></div><div class="actions" role="group" aria-label="Steering controls"><button class="btn" data-racer="-1" type="button" aria-label="Steer left">&#8592; Left</button><button class="btn" data-racer="1" type="button" aria-label="Steer right">Right &#8594;</button></div><button class="btn racer-scores" id="racerLeaderboard" type="button">Traffic Racer leaderboard</button><p class="racer-note">Uses your punch-in name and role. Best scores appear on the shared leaderboard.</p></div><canvas id="racerBoard" width="360" height="540" tabindex="0" aria-label="Traffic Racer road. Swipe left or right, or use arrow keys to steer."></canvas></div></article>
  <article class="dash" id="snake-xenzia">
   <div class="snake-layout">
@@ -677,7 +680,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
   <p id="snakeScore">Score 0</p>
   <p id="snakeStatus" role="status">Ready to play.</p>
   <div class="actions" id="snakeControls" role="group" aria-label="Snake controls">
-   <button class="btn primary" id="snakeStart" type="button">Start</button>
+   <button class="btn primary" id="snakeStart" type="button">Start</button><button class="btn" id="snakePause" type="button" disabled>Pause</button>
    <button class="btn" type="button" data-snake="left" aria-label="Move left">←</button>
    <button class="btn" type="button" data-snake="up" aria-label="Move up">↑</button>
    <button class="btn" type="button" data-snake="down" aria-label="Move down">↓</button>
@@ -803,7 +806,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
    <option>Local Tic-Tac-Toe</option><option>Online Tic-Tac-Toe</option><option>Corporate Bingo</option>
    <option>Corporate Wordle</option><option>Office Detective</option>
    <option>Corporate Plot Twist</option><option>Friday Half-Day Heist</option><option>Office Bluff</option>
-   <option>Snake Xenzia</option><option>Traffic Racer</option>
+   <option>Snake Xenzia</option><option>Traffic Racer</option><option>Brick Breaker</option><option>Sudoku</option>
   </select></label>
   <ol id="leaderboardEntries" style="padding-left:24px;margin:12px 0"></ol>
   <p id="leaderboardStatus" role="status"></p>
@@ -824,6 +827,7 @@ footer{padding-block:clamp(52px,8vw,104px) 135px}
  <div class="eyebrow">07 / Logout</div>
 <h2>SEE YOU<br><span id="nextOfficeDay">TOMORROW</span>.</h2><p>Corporate life ends here. The developer portfolio doesn't.</p><a class="btn primary" href="#home">BACK TO MY OFFICE ↑</a>
  <div class="actions" style="justify-content:center"><button class="btn primary" id="punchOut" type="button">Punch Out</button></div>
+ <details id="owner-panel" class="owner-panel"><summary>Developer controls</summary><div id="ownerTools"></div></details>
  <div class="dash" id="shiftReport" hidden>
   <h3>Shift Report</h3>
   <p id="shiftSummary"></p>
@@ -1369,7 +1373,7 @@ async function loadRadioQueue(playlist) {
   const request = ++radioQueueRequest;
   const list = document.getElementById('radioQueueList');
   const status = document.getElementById('radioQueueStatus');
-  document.getElementById('radioQueueTitle').textContent = playlist.title;
+  document.getElementById('onlineQueueTitle').textContent = playlist.title;
   list.replaceChildren();
   status.textContent = 'Loading tracks…';
   try {
@@ -1702,6 +1706,10 @@ loadPlaylist(goLivePlaylist, 'Go Live', false);
 <script type="module" src="/assets/office-games.js"></script>
 <script type="module" src="/assets/snake-xenzia.js"></script>
 <script type="module" src="/assets/traffic-racer.js"></script>
+<script type="module" src="/assets/brick-breaker.js"></script>
+<script type="module" src="/assets/sudoku.js"></script>
+<script type="module" src="/assets/owner-tools.js"></script>
+<script type="module" src="/assets/radio-lounge.js"></script>
 <script type="module" src="/assets/workday-simulator.js"></script>
 <script type="module" src="/assets/role-simulation.js"></script>
 <script type="module" src="/assets/study-mode.js"></script>

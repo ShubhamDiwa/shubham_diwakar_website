@@ -14,6 +14,8 @@ const counts = new Map();
 const countedGames = new Set(['Online Tic-Tac-Toe', 'Local Tic-Tac-Toe', 'Corporate Bingo']);
 const units = {
   'Traffic Racer': ' points',
+  'Brick Breaker': ' points',
+  'Sudoku': ' points',
   'Typing Race': ' WPM',
   'Local Tic-Tac-Toe': ' rounds played',
   'Online Tic-Tac-Toe': ' wins',

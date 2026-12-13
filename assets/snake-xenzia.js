@@ -4,6 +4,8 @@ const start = document.getElementById('snakeStart');
 const status = document.getElementById('snakeStatus');
 const scoreDisplay = document.getElementById('snakeScore');
 const controls = document.getElementById('snakeControls');
+const pause = document.getElementById('snakePause');
+let paused = false;
 const size = 20;
 const cell = board.width / size;
 const directions = { left: [-1, 0], up: [0, -1], down: [0, 1], right: [1, 0] };
@@ -50,6 +52,10 @@ function reset() {
 }
 
 function finish(message) {
+  clearTimeout(timer);
+  paused = false;
+  pause.disabled = true;
+  pause.textContent = 'Pause';
   timer = undefined;
   status.textContent = message + ' Final score ' + score + '.';
   start.disabled = false;
@@ -89,11 +95,25 @@ function turn(name) {
 
 start.addEventListener('click', () => {
   reset();
+  paused = false;
+  pause.disabled = false;
+  pause.textContent = 'Pause';
   start.disabled = true;
   status.textContent = 'Playing.';
   board.focus({ preventScroll: true });
   timer = setTimeout(tick, 175);
 });
+function setSnakePaused(value) {
+ if (!start.disabled || paused === value) return;
+ paused = value;
+ clearTimeout(timer);
+ timer = undefined;
+ pause.textContent = paused ? 'Resume' : 'Pause';
+ status.textContent = paused ? 'Paused. Resume when ready.' : 'Playing.';
+ if (!paused) {board.focus({preventScroll:true});timer=setTimeout(tick,Math.max(65,175-score*5));}
+}
+pause.onclick=()=>setSnakePaused(!paused);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setSnakePaused(true);});
 controls.querySelectorAll('[data-snake]').forEach(button => {
   button.addEventListener('click', () => turn(button.dataset.snake));
 });

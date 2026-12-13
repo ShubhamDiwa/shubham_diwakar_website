@@ -1,3 +1,4 @@
+import admin from './generated/admin-data.mjs';
 import {runtime} from './store.mjs';
 import chat from './generated/break-room.mjs';
 import confessions from './generated/confessions.mjs';
@@ -6,7 +7,7 @@ import radio from './generated/radio-playlists.mjs';
 import social from './generated/social-games.mjs';
 import tic from './generated/tic-online.mjs';
 import typing from './generated/typing-race.mjs';
-const handlers={'break-room':chat,confessions,leaderboard,'radio-playlists':radio,'social-games':social,'tic-online':tic,'typing-race':typing};
+const handlers={'admin-data':admin,'break-room':chat,confessions,leaderboard,'radio-playlists':radio,'social-games':social,'tic-online':tic,'typing-race':typing};
 export default {
  async fetch(request,env){
   const path=new URL(request.url).pathname;

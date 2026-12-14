@@ -20,3 +20,6 @@ The playlist deck contains a CSS radio receiver with decorative playback meters 
 
 ## Hindi radio sources
 Mirchi Hindi: Radio Browser directory listing https://72fm.com/station/cdd3b5a0-47f6-46d5-8209-b78e8b10ff6e . BIG FM: https://tingfm.com/radio/25886 . These are directory-listed feeds, not authenticated city FM feeds from the broadcaster; UI discloses this. Bollywood Classics uses Radio Retro Bollywood, listed at https://www.liveradio.ie/stations/radio-retro-bollywood . Verified HTTPS responses, audio Content-Type and non-empty audio chunks on 13 December 2026. Availability/content can change; no proxy or rebroadcast server is used.
+
+## Hindi-first station groups
+MixiFy Hindi Hits, 90s Hits and Evergreen use broadcaster-published URLs from https://server.mixify.in/api/nowplaying and https://mixify.in/ (checked 14 December 2026). Hindi selections cycle only within the Hindi & Bollywood group. Mirchi/BIG FM remain available under Other FM feeds because directory identity does not establish a Hindi-only schedule. International streams remain separate.
